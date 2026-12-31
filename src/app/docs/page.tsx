@@ -2,11 +2,11 @@ import Link from "next/link";
 import {
   ArrowLeft,
   FileSearch,
-  ShieldCheck,
   KeyRound,
   Cpu,
   AlertTriangle,
   LayoutDashboard,
+  Terminal,
 } from "lucide-react";
 
 export default function DocsPage() {
@@ -14,7 +14,7 @@ export default function DocsPage() {
     <div className="min-h-screen bg-[#F5F6F5] text-slate-900">
       <header className="border-b border-slate-200 bg-white px-4 py-3.5 sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
-          <div className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F2A22] text-emerald-300">
               <FileSearch className="h-4 w-4 stroke-[2.5]" />
             </div>
@@ -24,7 +24,7 @@ export default function DocsPage() {
                 Documentation &amp; Rubric Guide
               </p>
             </div>
-          </div>
+          </Link>
 
           <div className="flex items-center gap-2">
             <Link
@@ -34,7 +34,7 @@ export default function DocsPage() {
               Demo Login
             </Link>
             <Link
-              href="/"
+              href="/app"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D2E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14523E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -48,16 +48,19 @@ export default function DocsPage() {
         {/* Hero Card */}
         <section className="rounded-2xl bg-[#0F2A22] p-7 text-white shadow-sm sm:p-8">
           <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
-            Domain B · SDG 10 (Target 10.2: Reduced Inequalities)
+            Domain B · SDG 10: Reduced Inequalities (UN Target 10.2)
           </span>
           <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             Plain-Bangla Document X-Ray
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
-            ShohojDocs translates dense medical prescriptions, municipal
-            notices, and financial messages into plain-Bangla summaries,
-            interactive checklists, color-coded scam warnings, and one-tap audio
-            read-aloud.
+            <strong>Problem &amp; Intended Users:</strong> Elderly citizens,
+            small shop owners, patients, and job seekers in Bangladesh face
+            exclusion when critical prescriptions, tax notices, and loan
+            messages are written in dense English or legal jargon. ShohojDocs
+            advances Target 10.2 (social and economic inclusion) by decoding
+            photos or text into plain Bangla and English, highlighting warning
+            signs, providing an action checklist, and reading results aloud.
           </p>
         </section>
 
@@ -81,7 +84,7 @@ export default function DocsPage() {
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <p className="text-xs font-bold text-slate-900">
-                Citizen Role (/)
+                Citizen Role (/app)
               </p>
               <p className="mt-1 font-mono text-xs text-slate-700">
                 citizen@shohojdocs.org
@@ -112,25 +115,39 @@ export default function DocsPage() {
             <div className="mb-2 flex items-center gap-2">
               <Cpu className="h-4 w-4 text-[#0F3D2E]" />
               <h2 className="text-sm font-semibold text-slate-900">
-                AI &amp; Third-Party Disclosures
+                Third-Party &amp; AI Disclosures
               </h2>
             </div>
             <ul className="space-y-2 text-xs leading-relaxed text-slate-600">
               <li>
-                <strong className="text-slate-900">Document Analysis:</strong>{" "}
-                Server-side <code>/api/analyze</code> powered by Google Gemini
-                Flash Vision (<code>GEMINI_API_KEY</code> kept strictly
-                server-side).
+                <strong className="text-slate-900">Libraries:</strong>{" "}
+                <code>next@16.5.3</code>, <code>react@19.3.1</code>,{" "}
+                <code>tailwindcss@4.3.3</code>, <code>lucide-react@1.97.0</code>
+                , <code>@google/genai@^3.12.0</code>.
               </li>
               <li>
-                <strong className="text-slate-900">Voice Read-Aloud:</strong>{" "}
-                Built-in browser Web Speech API (<code>bn-BD</code> /{" "}
+                <strong className="text-slate-900">
+                  Runtime AI &amp; Audio:
+                </strong>{" "}
+                Server-side <code>/api/analyze</code> using Google Gemini (
+                <code>gemini-3.5-flash-lite</code>, key kept strictly
+                server-side) and browser Web Speech API (<code>bn-BD</code> /{" "}
                 <code>en-US</code>).
               </li>
               <li>
-                <strong className="text-slate-900">Synthetic Samples:</strong>{" "}
-                All 3 1-click demo documents are synthetic placeholders clearly
-                labeled <em>Synthetic Demo</em>.
+                <strong className="text-slate-900">
+                  AI Coding Tools &amp; Team Work:
+                </strong>{" "}
+                Generative AI coding assistants were used to help draft UI
+                boilerplate, TypeScript types, and code reviews; our team
+                designed the SDG 10.2 workflow, Bangla/English prompt schema,
+                HMAC session protection, scam-phrase highlighter, synthetic test
+                cases, and end-to-end verification.
+              </li>
+              <li>
+                <strong className="text-slate-900">Synthetic Data:</strong> All
+                3 demo documents and the <code>/admin</code> table are synthetic
+                placeholders clearly labeled <em>Synthetic Demo</em>.
               </li>
             </ul>
           </section>
@@ -144,28 +161,43 @@ export default function DocsPage() {
             </div>
             <ul className="space-y-2 text-xs leading-relaxed text-amber-900/80">
               <li>
-                AI extraction may misread blurry handwriting or low-light
-                photos.
+                AI extraction may misread blurry handwriting, low-light photos,
+                or miss novel scam formats.
               </li>
               <li>
-                ShohojDocs is an accessibility aid—not a substitute for licensed
-                doctors, lawyers, or financial advisors.
+                ShohojDocs is an accessibility aid—not medical, legal, or
+                financial advice, and has not yet been tested with live field
+                users.
               </li>
               <li>
-                Do not upload sensitive personal IDs (NID, passports, bank
-                PINs).
+                Live scans are sent to Google Gemini for analysis and are not
+                persisted in a database. Do not upload real NIDs, passports, or
+                bank PINs.
+              </li>
+              <li>
+                Rate limits are enforced in-memory per server instance, and{" "}
+                <code>bn-BD</code> audio relies on device browser voices.
               </li>
             </ul>
           </section>
         </div>
 
-        <section className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-4 text-xs text-emerald-900">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
-          <span>
-            Ready for automated audit: public HTTPS deployment, clear{" "}
-            <code>/docs</code> route, server-side API key protection, and 2-role
-            demo login.
-          </span>
+        {/* Setup & Verification */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-2 flex items-center gap-2">
+            <Terminal className="h-4 w-4 text-[#0F3D2E]" />
+            <h2 className="text-sm font-semibold text-slate-900">
+              Setup &amp; Repeatable Verification
+            </h2>
+          </div>
+          <p className="text-xs leading-relaxed text-slate-600">
+            Requires Node.js 22.18+ and <code>GEMINI_API_KEY</code> +{" "}
+            <code>AUTH_SECRET</code> in <code>.env.local</code>. Run{" "}
+            <code>npm ci</code>, <code>npm test</code> (executes{" "}
+            <code>tests/guard.test.ts</code> for HMAC session verification,
+            rate-limiting, and scam-phrase splitting), <code>npm run lint</code>
+            , and <code>npm run build &amp;&amp; npm start</code>.
+          </p>
         </section>
       </main>
     </div>
