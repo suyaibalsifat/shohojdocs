@@ -13,22 +13,22 @@ import {
 
 const ROLES = [
   {
-    role: "ADMIN" as const,
-    email: "admin@shohojdocs.org",
-    pass: "ShohojAdmin26!",
-    label: "Admin",
-  },
-  {
     role: "CITIZEN" as const,
     email: "citizen@shohojdocs.org",
     pass: "CitizenDemo26!",
     label: "Citizen",
   },
+  {
+    role: "ADMIN" as const,
+    email: "admin@shohojdocs.org",
+    pass: "ShohojAdmin26!",
+    label: "Admin",
+  },
 ];
 
 export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState<"ADMIN" | "CITIZEN">(
-    "ADMIN",
+    "CITIZEN",
   );
   const [email, setEmail] = useState(ROLES[0].email);
   const [password, setPassword] = useState(ROLES[0].pass);
